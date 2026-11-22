@@ -27,6 +27,8 @@ bool ApplicationClass::Initialize(int screenWidth, int screenHeight, HWND hwnd)
 {
 	char spriteFilename[128];
 	bool result;
+	m_spriteX = 50.0f;
+	m_screenWidth = screenWidth;
 	
 	m_Direct3D = new D3DClass;
 	if (!m_Direct3D->Initialize(
@@ -50,7 +52,7 @@ bool ApplicationClass::Initialize(int screenWidth, int screenHeight, HWND hwnd)
 	}
 
 	// sprite info file we will be using을 설정.
-	strcpy_s(spriteFilename, "data/sprite_data_01.txt");
+	strcpy_s(spriteFilename, "data/sprite_data_02.txt");
 	
 	// sprite 객체를 생성하고 초기화.
 	m_Sprite = new SpriteClass;
@@ -139,6 +141,18 @@ bool ApplicationClass::Frame()
 
 	// 프레임 시간을 사용해 스프라이트 객체를 갱신.
 	m_Sprite->Update(frameTime);
+
+	// 초당 120픽셀 속도로 가로 위치를 갱신함
+	constexpr float moveSpeed = 120.0f;
+	m_spriteX += moveSpeed * frameTime;
+
+	// 화면 오른쪽으로 완전히 벗어나면 시작 위치도 되돌림.
+	if (m_spriteX >= static_cast<float>(m_screenWidth))
+	{
+		m_spriteX = 50.0f;
+	}
+
+	m_Sprite->SetRenderLocation(static_cast<int>(m_spriteX), 50);
 
 	// 그래픽 장면을 렌더링.
 	result = Render();

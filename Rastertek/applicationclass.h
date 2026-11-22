@@ -44,4 +44,6 @@ private:
 	TextureShaderClass* m_TextureShader;
 	SpriteClass* m_Sprite;
 	TimerClass* m_Timer;
+	float m_spriteX;
+	int m_screenWidth;
 };

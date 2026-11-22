@@ -1,0 +1,8 @@
+6
+data/dot_frame_01.tga
+data/dot_frame_02.tga
+data/dot_frame_03.tga
+data/dot_frame_04.tga
+data/dot_frame_05.tga
+data/dot_frame_06.tga
+500
