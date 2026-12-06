@@ -36,21 +36,21 @@ private:
 
 public:
 	FontClass();
-	FontClass(const FontClass&);
+	FontClass(const FontClass& other);
 	~FontClass();
 
-	bool Initialize(ID3D11Device*, ID3D11DeviceContext*, int);
+	bool Initialize(ID3D11Device* device, ID3D11DeviceContext* deviceContext, int fontChoice);
 	void Shutdown();
 
 	ID3D11ShaderResourceView* GetTexture();
-	void BuildVertexArray(void*, char*, float, float);
-	int GetSentencePixelLength(char*);
+	void BuildVertexArray(void* vertices, char* sentence, float drawX, float drawY);
+	int GetSentencePixelLength(char* sentence);
 	int GetFontHeight();
 
 private:
-	bool LoadFontData(char*);
+	bool LoadFontData(char* filename);
 	void ReleaseFontData();
-	bool LoadTexture(ID3D11Device*, ID3D11DeviceContext*, char*);
+	bool LoadTexture(ID3D11Device* device, ID3D11DeviceContext* deviceContext, char* filename);
 	void ReleaseTexture();
 
 private:

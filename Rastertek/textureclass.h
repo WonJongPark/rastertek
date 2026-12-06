@@ -27,10 +27,10 @@ private:
 
 public:
 	TextureClass();
-	TextureClass(const TextureClass&);
+	TextureClass(const TextureClass& other);
 	~TextureClass();
 
-	bool Initialize(ID3D11Device*, ID3D11DeviceContext*, char*);
+	bool Initialize(ID3D11Device* device, ID3D11DeviceContext* deviceContext, char* filename);
 	void Shutdown();
 
 	ID3D11ShaderResourceView* GetTexture();
@@ -39,7 +39,7 @@ public:
 	int GetHeight();
 
 private:
-	bool LoadTarga32Bit(char*);
+	bool LoadTarga32Bit(char* filename);
 
 private:
 	unsigned char* m_targaData;
