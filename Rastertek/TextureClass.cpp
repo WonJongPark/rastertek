@@ -108,8 +108,6 @@ void TextureClass::Shutdown()
 		delete[] m_targaData;
 		m_targaData = nullptr;
 	}
-
-	return;
 }
 
 ID3D11ShaderResourceView* TextureClass::GetTexture()

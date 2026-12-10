@@ -158,8 +158,6 @@ void ApplicationClass::Shutdown()
 		delete m_Direct3D;
 		m_Direct3D = nullptr;
 	}
-
-	return;
 }
 
 

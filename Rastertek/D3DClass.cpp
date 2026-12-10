@@ -511,8 +511,6 @@ void D3DClass::Shutdown()
 		m_swapChain->Release();
 		m_swapChain = nullptr;
 	}
-
-	return;
 }
 
 void D3DClass::BeginScene(float red, float green, float blue, float alpha)
@@ -530,8 +528,6 @@ void D3DClass::BeginScene(float red, float green, float blue, float alpha)
 
 	// 깊이 버퍼를 지움.
 	m_deviceContext->ClearDepthStencilView(m_depthStencilView, D3D11_CLEAR_DEPTH, 1.0f, 0);
-
-	return;
 }
 
 void D3DClass::EndScene()
@@ -547,8 +543,6 @@ void D3DClass::EndScene()
 		// 가능한 한 빠르게 표시.
 		m_swapChain->Present(0, 0);
 	}
-
-	return;
 }
 
 ID3D11Device* D3DClass::GetDevice()
@@ -564,42 +558,34 @@ ID3D11DeviceContext* D3DClass::GetDeviceContext()
 void D3DClass::GetProjectionMatrix(XMMATRIX& projectionMatrix)
 {
 	projectionMatrix = m_projectionMatrix;
-	return;
 }
 
 void D3DClass::GetWorldMatrix(XMMATRIX& worldMatrix)
 {
 	worldMatrix = m_worldMatrix;
-	return;
 }
 
 void D3DClass::GetOrthoMatrix(XMMATRIX& orthoMatrix)
 {
 	orthoMatrix = m_orthoMatrix;
-	return;
 }
 
 void D3DClass::GetVideoCardInfo(char* cardName, int& memory)
 {
 	strcpy_s(cardName, 128, m_videoCardDescription);
 	memory = m_videoCardMemory;
-	return;
 }
 
 void D3DClass::SetBackBufferRenderTarget()
 {
 	// 렌더링 대상 뷰와 깊이 스텐실 버퍼를 출력 렌더링 파이프라인에 바인딩.
 	m_deviceContext->OMSetRenderTargets(1, &m_renderTargetView, m_depthStencilView);
-
-	return;
 }
 
 void D3DClass::ResetViewport()
 {
 	// 뷰포트 설정.
 	m_deviceContext->RSSetViewports(1, &m_viewport);
-
-	return;
 }
 
 void D3DClass::TurnZBufferOn()

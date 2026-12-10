@@ -58,16 +58,12 @@ void ModelClass::Shutdown()
 
 	// model data를 해제.
 	ReleaseModel();
-
-	return;
 }
 
 void ModelClass::Render(ID3D11DeviceContext* deviceContext)
 {
 	// 정점·인덱스 버퍼를 그래픽 파이프라인에 올려 그릴 준비.
 	RenderBuffers(deviceContext);
-
-	return;
 }
 
 int ModelClass::GetIndexCount()
@@ -177,8 +173,6 @@ void ModelClass::ShutdownBuffers()
 		m_vertexBuffer->Release();
 		m_vertexBuffer = nullptr;
 	}
-
-	return;
 }
 
 void ModelClass::RenderBuffers(ID3D11DeviceContext* deviceContext)
@@ -198,8 +192,6 @@ void ModelClass::RenderBuffers(ID3D11DeviceContext* deviceContext)
 
 	// 이 정점 버퍼로 그릴 프리미티브 종류를 설정(여기서는 삼각형).
 	deviceContext->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-
-	return;
 }
 
 bool ModelClass::LoadTexture(
@@ -292,6 +284,4 @@ void ModelClass::ReleaseModel()
 		delete[] m_model;
 		m_model = nullptr;
 	}
-
-	return;
 }

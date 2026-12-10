@@ -59,8 +59,6 @@ void LightShaderClass::Shutdown()
 {
 	// 정점·픽셀 셰이더와 관련 객체들을 해제.
 	ShutdownShader();
-
-	return;
 }
 
 bool LightShaderClass::Render(
@@ -372,8 +370,6 @@ void LightShaderClass::ShutdownShader()
 		m_vertexShader->Release();
 		m_vertexShader = nullptr;
 	}
-
-	return;
 }
 
 void LightShaderClass::OutputShaderErrorMessage(
@@ -413,8 +409,6 @@ void LightShaderClass::OutputShaderErrorMessage(
 		shaderFilename,
 		MB_OK
 	);
-
-	return;
 }
 
 bool LightShaderClass::SetShaderParameters(
@@ -534,6 +528,4 @@ void LightShaderClass::RenderShader(ID3D11DeviceContext* deviceContext, int inde
 
 	// 인덱스 버퍼를 사용해 모델을 렌더링함.
 	deviceContext->DrawIndexed(indexCount, 0, 0);
-
-	return;
 }

@@ -64,8 +64,6 @@ void SystemClass::Shutdown()
 
 	// Shutdown the window.
 	ShutdownWindows();
-	
-	return;
 }
 
 // 루프를 반복하며 모든 애플리케이션 처리를 수행하다가 종료할 때까지 진행
@@ -104,8 +102,6 @@ void SystemClass::Run()
 			}
 		}
 	}
-
-	return;
 }
 
 // 애플리케이션의 모든 처리가 이루어지는 곳. ESC버튼으로 종료만 확인
@@ -237,8 +233,6 @@ void SystemClass::InitializeWindows(int& screenWidth, int& screenHeight)
 
 	// Hide the mouse cursor.
 	ShowCursor(false);
-
-	return;
 }
 
 // 화면 설정을 정상으로 되돌리고 창과 연결된 핸들을 해제
@@ -263,8 +257,6 @@ void SystemClass::ShutdownWindows()
 
 	// Release the pointer to this class.
 	ApplicationHandle = NULL;
-
-	return;
 }
 
 LRESULT CALLBACK WndProc(HWND hwnd, UINT umessage, WPARAM wparam, LPARAM lparam)

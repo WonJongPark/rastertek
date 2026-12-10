@@ -25,7 +25,6 @@ void CameraClass::SetPosition(float x, float y, float z)
 	m_positionX = x;
 	m_positionY = y;
 	m_positionZ = z;
-	return;
 }
 
 void CameraClass::SetRotation(float x, float y, float z)
@@ -33,7 +32,6 @@ void CameraClass::SetRotation(float x, float y, float z)
 	m_rotationX = x;
 	m_rotationY = y;
 	m_rotationZ = z;
-	return;
 }
 
 XMFLOAT3 CameraClass::GetPosition()
@@ -95,12 +93,9 @@ void CameraClass::Render()
 
 	// 마지막으로 갱신된 세 벡터로 뷰 행렬을 만듬.
 	m_viewMatrix = XMMatrixLookAtLH(positionVector, lookAtVector, upVector);
-
-	return;
 }
 
 void CameraClass::GetViewMatrix(XMMATRIX& viewMatrix)
 {
 	viewMatrix = m_viewMatrix;
-	return;
 }

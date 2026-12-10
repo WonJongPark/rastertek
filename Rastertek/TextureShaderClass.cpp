@@ -57,8 +57,6 @@ void TextureShaderClass::Shutdown()
 {
 	// 정점·픽셀 셰이더와 관련 객체들을 해제.
 	ShutdownShader();
-
-	return;
 }
 
 bool TextureShaderClass::Render(
@@ -301,8 +299,6 @@ void TextureShaderClass::ShutdownShader()
 		m_vertexShader->Release();
 		m_vertexShader = nullptr;
 	}
-
-	return;
 }
 
 void TextureShaderClass::OutputShaderErrorMessage(
@@ -337,8 +333,6 @@ void TextureShaderClass::OutputShaderErrorMessage(
 	// 컴파일 오류가 텍스트 파일에 있으니 확인하라고 사용자에게 알리는 메시지 박스를 띄움.
 	MessageBox(
 		hwnd, L"Error compling shader. Check shader-error.txt for message.", shaderFilename, MB_OK);
-
-	return;
 }
 
 bool TextureShaderClass::SetShaderParameters(
@@ -404,6 +398,4 @@ void TextureShaderClass::RenderShader(ID3D11DeviceContext* deviceContext, int in
 
 	// 삼각형을 렌더링.
 	deviceContext->DrawIndexed(indexCount, 0, 0);
-
-	return;
 }
